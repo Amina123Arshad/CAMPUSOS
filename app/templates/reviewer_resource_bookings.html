@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Resource booking queue | CAMPUSOS{% endblock %}
+{% block content %}
+<header class="page-heading mb-4">
+  <div>
+    <p class="eyebrow mb-1">Department operations</p>
+    <h1 class="h2 mb-1">Resource booking queue</h1>
+    <p class="text-secondary mb-0">Review requests for resources in your department. Final decisions remain administrator-only.</p>
+  </div>
+</header>
+<section id="reviewer-bookings" aria-live="polite">
+  <div class="loading-panel">Loading booking queue…</div>
+</section>
+{% endblock %}

@@ -1,0 +1,64 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.local
+*.secret
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Local databases, SQLite journals, and backups
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.bak
+*.backup
+*.backup.*
+*.dump
+manual_test_backups/
+docs/backups/
+
+# Local logs, temporary files, sessions, and private runtime data
+*.log
+logs/
+*.tmp
+*.temp
+.session/
+.sessions/
+session_state/
+*.session
+*.token
+instance/
+uploads/
+private_data/
+local_data/
+
+# Generated screenshots require a separate privacy review before publishing
+docs/screenshots/
+
+# IDE and operating-system files
+.vscode/
+.idea/
+.vs/
+.DS_Store
+Thumbs.db
+Desktop.ini

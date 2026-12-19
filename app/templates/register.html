@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Student registration | CAMPUSOS{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <section class="card campus-card auth-card auth-card-register">
+    <div class="card-body p-4 p-md-5">
+      <div class="auth-brand">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <div>
+          <div class="fw-bold">CAMPUSOS</div>
+          <div class="small text-secondary">Student services workspace</div>
+        </div>
+      </div>
+      <p class="eyebrow mb-2">STUDENT ACCESS</p>
+      <h1 class="h3 mb-2">Create your account</h1>
+      <p class="text-secondary mb-4">Registration creates a student account only. Use approved account details for this workspace.</p>
+      <form id="register-form" novalidate>
+        <div class="mb-3">
+          <label class="form-label" for="register-name">Full name</label>
+          <input class="form-control" id="register-name" name="full_name" maxlength="160" autocomplete="name" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="register-email">Email address</label>
+          <input class="form-control" id="register-email" name="email" type="email" maxlength="254" autocomplete="email" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="student-number">Student number</label>
+          <input class="form-control" id="student-number" name="student_number" maxlength="40" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="register-department">Department</label>
+          <select class="form-select" id="register-department" name="department_id" required>
+            <option value="">Loading departments…</option>
+          </select>
+        </div>
+        <div class="mb-4 password-field">
+          <label class="form-label" for="register-password">Password</label>
+          <div class="password-control">
+            <input class="form-control" id="register-password" name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+            <button type="button" class="password-toggle" data-password-toggle="register-password" aria-label="Show password" aria-pressed="false">Show</button>
+          </div>
+          <div class="form-text">Use at least 12 characters.</div>
+        </div>
+        <button class="btn btn-campus w-100" type="submit">Create student account</button>
+      </form>
+      <p class="small text-secondary mt-4 mb-0">Already registered? <a href="/login">Sign in</a></p>
+    </div>
+  </section>
+</div>
+{% endblock %}

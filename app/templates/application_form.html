@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}New request | CAMPUSOS{% endblock %}
+{% block content %}
+<header class="page-heading mb-4">
+  <p class="eyebrow mb-1">STUDENT SERVICES</p>
+  <h1 class="h2">Submit a request</h1>
+  <p class="text-secondary">Choose a service, provide the required details, and submit for department review.</p>
+</header>
+<section class="card campus-card form-card">
+  <div class="card-body p-4">
+    <form id="application-form" novalidate>
+      <fieldset class="form-section">
+        <legend>Request information</legend>
+        <div class="mb-3">
+          <label class="form-label" for="application-type">Request type</label>
+          <select class="form-select" id="application-type" required>
+            <option value="">Loading request types…</option>
+          </select>
+        </div>
+      </fieldset>
+      <div id="dynamic-request-fields" class="form-section" data-dynamic-fields>
+        <p class="text-secondary mb-0">Choose a request type to display its fields.</p>
+      </div>
+      <div class="d-flex gap-2">
+        <button class="btn btn-campus" type="submit">Submit request</button>
+        <a class="btn btn-outline-secondary" href="/">Cancel</a>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

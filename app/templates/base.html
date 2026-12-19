@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1729">
+  <title>{% block title %}CAMPUSOS{% endblock %}</title>
+  <script src="/static/js/theme.js?v=20261219-professional-ui"></script>
+  <link href="/static/css/app.css?v=20261219-professional-ui" rel="stylesheet">
+</head>
+<body data-page="{{ page }}" data-public-id="{{ public_id|default('') }}" data-department-id="{{ department_id|default('') }}" data-resource-id="{{ resource_id|default('') }}">
+  <div class="app-shell">
+    <aside class="sidebar" id="application-sidebar" aria-label="Application navigation">
+      <a class="sidebar-brand" href="/">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>
+          <span class="brand-copy">CAMPUSOS</span>
+          <span class="brand-caption">University operations</span>
+        </span>
+      </a>
+      <div class="sidebar-content">
+        <p class="sidebar-label">Workspace</p>
+        <nav class="sidebar-nav">
+          <a class="sidebar-link" data-auth-link data-nav-dashboard href="/" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 13h8V3H3v10Zm0 8h8v-6H3v6Zm10 0h8V11h-8v10Zm0-18v6h8V3h-8Z"/></svg>
+            Dashboard
+          </a>
+          <a class="sidebar-link" data-student-link data-nav-new-request href="/applications/new" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5Z"/></svg>
+            New request
+          </a>
+          <a class="sidebar-link" data-student-link data-nav-profile href="/profile" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4Zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4Z"/></svg>
+            Profile
+          </a>
+          <a class="sidebar-link" data-admin-link data-nav-audit href="/audit" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm2 16H8v-2h8v2Zm0-4H8v-2h8v2Zm-3-5V3.5L18.5 9H13Z"/></svg>
+            Audit history
+          </a>
+          <a class="sidebar-link" data-admin-link href="/#department-workload" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 19V9h3v10H4Zm6 0V5h3v14h-3Zm6 0v-7h3v7h-3Z"/></svg>
+            Analytics & reports
+          </a>
+          <a class="sidebar-link" data-reviewer-link href="/" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16v16H4V4Zm2 2v12h12V6H6Zm2 9h8v2H8v-2Zm0-3h8v2H8v-2Zm0-3h5v2H8V9Z"/></svg>
+            Application queue
+          </a>
+          <a class="sidebar-link" data-reviewer-link href="/#department-analytics" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 19V9h3v10H4Zm6 0V5h3v14h-3Zm6 0v-7h3v7h-3Z"/></svg>
+            Department analytics
+          </a>
+          <span class="sidebar-section" data-admin-link hidden>Operations</span>
+          <a class="sidebar-link" data-admin-link href="/#application-overview" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16v16H4V4Zm2 2v12h12V6H6Zm2 9h8v2H8v-2Zm0-3h8v2H8v-2Zm0-3h5v2H8V9Z"/></svg>
+            Application queue
+          </a>
+          <a class="sidebar-link" data-admin-link href="/#department-management" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 2 7v10l10 5 10-5V7l-10-5Zm0 2.3L18.7 7 12 10.2 5.3 7 12 4.3ZM4 8.5l7 3.4v7.5l-7-3.5V8.5Zm16 7.4-7 3.5v-7.5l7-3.4v7.4Z"/></svg>
+            Departments
+          </a>
+          <a class="sidebar-link" data-auth-link href="/staff-directory" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3Zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3Zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13Zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5Z"/></svg>
+            Faculty & staff
+          </a>
+          <a class="sidebar-link" data-auth-link href="/resources" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16v16H4V4Zm2 2v12h12V6H6Zm2 2h3v3H8V8Zm5 0h3v3h-3V8Zm-5 5h3v3H8v-3Zm5 0h3v3h-3v-3Z"/></svg>
+            Resources
+          </a>
+          <a class="sidebar-link" data-reviewer-link href="/reviewer/resource-bookings" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5a2 2 0 0 0-2 2v16h18V5a2 2 0 0 0-2-2Zm-7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm5 17H7V5h2v3h6V5h2v15Z"/></svg>
+            Booking queue
+          </a>
+          <a class="sidebar-link" data-reviewer-link href="/attendance" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3h14v18H5V3Zm2 2v14h10V5H7Zm2 3h6v2H9V8Zm0 4h6v2H9v-2Zm0 4h4v2H9v-2Z"/></svg>
+            Faculty attendance
+          </a>
+          <a class="sidebar-link" data-student-link href="/attendance" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3h14v18H5V3Zm2 2v14h10V5H7Zm2 3h6v2H9V8Zm0 4h6v2H9v-2Zm0 4h4v2H9v-2Z"/></svg>
+            My attendance
+          </a>
+          <a class="sidebar-link" data-admin-link href="/attendance" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3h14v18H5V3Zm2 2v14h10V5H7Zm2 3h6v2H9V8Zm0 4h6v2H9v-2Zm0 4h4v2H9v-2Z"/></svg>
+            Attendance overview
+          </a>
+          <a class="sidebar-link" href="/verify">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m9 16.17-4.17-4.18L3.41 13.41 9 19 21 7l-1.41-1.41L9 16.17Z"/></svg>
+            Verify certificate
+          </a>
+        </nav>
+      </div>
+      <div class="sidebar-footer">
+        Secure university operations
+      </div>
+    </aside>
+    <div class="sidebar-overlay" data-sidebar-overlay aria-hidden="true"></div>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="btn topbar-toggle" type="button" data-sidebar-toggle aria-controls="application-sidebar" aria-expanded="false" aria-label="Open navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 6h18v2H3V6Zm0 5h18v2H3v-2Zm0 5h18v2H3v-2Z"/></svg>
+          </button>
+          <span class="breadcrumb-copy" data-breadcrumb>Workspace</span>
+          <a class="sidebar-brand topbar-public-brand" href="/" data-public-brand>
+            <span class="brand-mark" aria-hidden="true">C</span>
+            <span class="brand-copy">CAMPUSOS</span>
+          </a>
+        </div>
+        <div class="topbar-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Switch theme">
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm0 4v-2 2ZM12 4V2v2ZM4.22 19.78l1.42-1.42-1.42 1.42Zm14.14-14.14 1.42-1.42-1.42 1.42ZM2 12h2-2Zm18 0h2-2ZM4.22 4.22l1.42 1.42-1.42-1.42Zm14.14 14.14 1.42 1.42-1.42-1.42Z"/></svg>
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 14.2A8.5 8.5 0 0 1 9.8 3 9 9 0 1 0 21 14.2Z"/></svg>
+            <span class="theme-toggle-label" data-theme-toggle-label>Dark</span>
+          </button>
+          <div class="notification-menu" data-notification-menu hidden>
+            <button
+              class="notification-trigger"
+              type="button"
+              data-notification-toggle
+              aria-expanded="false"
+              aria-haspopup="true"
+              aria-controls="notification-panel"
+              aria-label="Notifications"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2Zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2Z"/>
+              </svg>
+              <span class="notification-badge" data-notification-badge hidden>0</span>
+            </button>
+            <div
+              class="notification-panel"
+              id="notification-panel"
+              data-notification-panel
+              role="region"
+              aria-label="Notifications"
+              hidden
+            ></div>
+          </div>
+          <span class="topbar-user" data-topbar-user hidden></span>
+          <details class="profile-menu" data-profile-menu hidden>
+            <summary class="profile-summary" aria-label="Open account menu">
+              <span class="profile-avatar" data-profile-avatar aria-hidden="true">C</span>
+              <span class="profile-copy">
+                <span class="d-block fw-semibold" data-profile-name></span>
+                <span class="d-block topbar-role" data-profile-role></span>
+              </span>
+            </summary>
+            <div class="profile-menu-content">
+              <button type="button" data-logout>Sign out</button>
+            </div>
+          </details>
+          <a class="btn btn-sm btn-outline-secondary" data-public-link href="/login">Sign in</a>
+          <a class="btn btn-sm btn-campus" data-public-link href="/register">Register</a>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <div class="workspace-inner">
+          <div id="flash" class="mb-3" aria-live="polite"></div>
+          {% block content %}{% endblock %}
+        </div>
+      </main>
+      <footer class="workspace-footer">
+        CAMPUSOS is a local demonstration. Any generated certificate is not official.
+      </footer>
+    </div>
+  </div>
+  <script type="module" src="/static/js/app.js?v=20261219-professional-ui"></script>
+</body>
+</html>

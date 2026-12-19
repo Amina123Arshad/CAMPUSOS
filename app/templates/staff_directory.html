@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Faculty & staff directory | CAMPUSOS{% endblock %}
+{% block content %}
+<header class="page-heading mb-4">
+  <div>
+    <p class="eyebrow mb-1">Department operations</p>
+    <h1 class="h2 mb-1">Faculty and staff directory</h1>
+    <p class="text-secondary mb-0">Verified directory entries for authorized department members.</p>
+  </div>
+</header>
+<section id="staff-directory-content" aria-live="polite">
+  <div class="loading-panel">Loading directory…</div>
+</section>
+{% endblock %}

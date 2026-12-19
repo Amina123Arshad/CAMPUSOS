@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Audit history | CAMPUSOS{% endblock %}
+{% block content %}
+<header class="page-heading mb-4">
+  <div>
+    <p class="eyebrow mb-1">GOVERNANCE &amp; TRACEABILITY</p>
+    <h1 class="h2 mb-1">Audit history</h1>
+    <p class="text-secondary mb-0">Append-only administrative and workflow event trail.</p>
+  </div>
+</header>
+<section id="audit-content" aria-live="polite">
+  <div class="loading-panel">Loading audit history…</div>
+</section>
+{% endblock %}

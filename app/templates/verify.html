@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Verify certificate | CAMPUSOS{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <section class="card campus-card auth-card">
+    <div class="card-body p-4 p-md-5">
+      <p class="eyebrow mb-2">DOCUMENT CHECK</p>
+      <h1 class="h3 mb-2">Verify a demonstration certificate</h1>
+      <p class="text-secondary mb-4">Enter the verification code shown on a demonstration document. Public verification returns minimal metadata only.</p>
+      <form id="verify-form" novalidate>
+        <label class="form-label" for="verification-code">Verification code</label>
+        <input class="form-control mb-3" id="verification-code" maxlength="64" required>
+        <button class="btn btn-campus" type="submit">Verify code</button>
+      </form>
+      <div id="verification-result" class="mt-4" aria-live="polite"></div>
+    </div>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Student profile | CAMPUSOS{% endblock %}
+{% block content %}
+<header class="page-heading profile-page-heading">
+  <div>
+    <p class="eyebrow mb-1">Student profile</p>
+    <h1 class="h2 mb-1">Your profile</h1>
+    <p class="text-secondary mb-0">Review your account details and manage permitted profile information.</p>
+  </div>
+</header>
+<section id="profile-content" aria-live="polite">
+  <div class="loading-panel">Loading profile…</div>
+</section>
+{% endblock %}

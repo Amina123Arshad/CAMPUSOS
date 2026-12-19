@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Sign in | CAMPUSOS{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <section class="card campus-card auth-card auth-card-wide auth-card-premium">
+    <div class="card-body p-4 p-md-5">
+      <div class="auth-brand">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <div>
+          <div class="fw-bold">CAMPUSOS</div>
+          <div class="small text-secondary">University operations workspace</div>
+        </div>
+      </div>
+      <p class="eyebrow mb-2">WELCOME BACK</p>
+      <h1 class="h3 mb-2">Sign in to CAMPUSOS</h1>
+      <p class="text-secondary mb-4">Choose your portal, then sign in with the account issued for that role.</p>
+      <form id="login-form" novalidate>
+        <fieldset class="role-selector mb-4" aria-describedby="role-selection-help">
+          <legend class="form-label">Choose your portal</legend>
+          <p id="role-selection-help" class="small text-secondary mb-3">Your selection does not grant access; it must match the role assigned to your account.</p>
+          <div class="role-choice-grid">
+            <label class="role-choice">
+              <input class="role-choice-input" type="radio" name="expected_role" value="student" checked required>
+              <span class="role-choice-card">
+                <svg class="role-choice-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 3 10 5-10 5L2 8l10-5Zm-6.5 8.25L12 14.5l6.5-3.25V16L12 19l-6.5-3v-4.75ZM4 10v5H2v-6l2 1Z"/></svg>
+                <span class="role-choice-copy">
+                  <span class="role-choice-title">Student Portal</span>
+                  <span class="role-choice-description">Access academic and administrative student services.</span>
+                </span>
+              </span>
+            </label>
+            <label class="role-choice">
+              <input class="role-choice-input" type="radio" name="expected_role" value="reviewer" required>
+              <span class="role-choice-card">
+                <svg class="role-choice-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5a2 2 0 0 0-2 2v16h18V5a2 2 0 0 0-2-2Zm-7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm5 17H7V5h2v3h6V5h2v15Zm-1.6-9.3-4.6 4.6-2.2-2.2-1.4 1.4 3.6 3.6 6-6-1.4-1.4Z"/></svg>
+                <span class="role-choice-copy">
+                  <span class="role-choice-title">Reviewer Portal</span>
+                  <span class="role-choice-description">Review applications, manage departmental queues, and access reviewer operations.</span>
+                  <span class="role-choice-provisioning">Account issued by an authorized administrator</span>
+                </span>
+              </span>
+            </label>
+            <label class="role-choice">
+              <input class="role-choice-input" type="radio" name="expected_role" value="administrator" required>
+              <span class="role-choice-card">
+                <svg class="role-choice-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 3 6v5c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V6l-9-4Zm0 2.18 7 3.11V11c0 4.35-2.9 8.7-7 9.91C7.9 19.7 5 15.35 5 11V7.29l7-3.11Zm-1 11.41-2.3-2.3-1.4 1.42L11 17.4l6.7-6.7-1.4-1.42-5.3 5.31Z"/></svg>
+                <span class="role-choice-copy">
+                  <span class="role-choice-title">Administrator Portal</span>
+                  <span class="role-choice-description">Manage campus operations, applications, resources, users, and analytics.</span>
+                  <span class="role-choice-provisioning">Account issued by an authorized administrator</span>
+                </span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+        <div class="selected-role-heading" aria-live="polite">
+          <p class="eyebrow mb-1">Selected portal</p>
+          <h2 class="h4 mb-3" id="login-role-heading">Student Portal sign in</h2>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="login-email">Email address</label>
+          <input class="form-control" id="login-email" name="email" type="email" autocomplete="username" maxlength="254" required>
+        </div>
+        <div class="mb-4 password-field">
+          <label class="form-label" for="login-password">Password</label>
+          <div class="password-control">
+            <input class="form-control" id="login-password" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+            <button type="button" class="password-toggle" data-password-toggle="login-password" aria-label="Show password" aria-pressed="false">Show</button>
+          </div>
+        </div>
+        <button class="btn btn-campus w-100" type="submit">Sign in as Student</button>
+      </form>
+      <p class="small text-secondary mt-4 mb-0" id="student-registration-link">New student? <a href="/register">Create a student account</a></p>
+      <p class="small text-secondary mt-4 mb-0" id="privileged-account-guidance" hidden>Reviewer and administrator accounts are issued by an authorized administrator. Public registration is not available for these roles.</p>
+    </div>
+  </section>
+</div>
+{% endblock %}

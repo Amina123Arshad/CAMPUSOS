@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Application details | CAMPUSOS{% endblock %}
+{% block content %}
+<header class="page-heading mb-4">
+  <p class="eyebrow mb-1">APPLICATION TRACKING</p>
+  <h1 class="h2">Request details</h1>
+  <p class="text-secondary">Reference: <code id="detail-reference">{{ public_id }}</code></p>
+</header>
+<section id="application-detail" aria-live="polite">
+  <div class="loading-panel">Loading application…</div>
+</section>
+{% endblock %}

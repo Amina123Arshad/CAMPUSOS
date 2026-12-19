@@ -1,0 +1,1 @@
+"""CAMPUSOS application package."""
