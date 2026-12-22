@@ -1342,7 +1342,11 @@ def test_database_initialization_preserves_existing_accounts(client):
     create_privileged(client, "administrator", "preserved-admin@example.test")
     from app.database import initialize_database
 
-    initialize_database(client.app.state.engine, client.app.state.session_factory)
+    initialize_database(
+        client.app.state.engine,
+        client.app.state.session_factory,
+        environment=client.app.state.settings.environment,
+    )
     with client.app.state.session_factory() as db:
         preserved = db.scalar(
             select(User).where(User.email == "preserved-admin@example.test")

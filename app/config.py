@@ -4,6 +4,8 @@ import os
 from dataclasses import dataclass
 
 from dotenv import load_dotenv
+from sqlalchemy.engine import make_url
+from sqlalchemy.exc import ArgumentError
 
 load_dotenv()
 
@@ -47,12 +49,15 @@ class Settings:
             raise ValueError(
                 "CAMPUSOS_ENVIRONMENT must be development, test, or production"
             )
-        configured_database_url = os.getenv("CAMPUSOS_DATABASE_URL")
+        configured_database_url = os.getenv("CAMPUSOS_DATABASE_URL") or os.getenv(
+            "DATABASE_URL"
+        )
         configured_origins = os.getenv("CAMPUSOS_ALLOWED_ORIGINS")
         if environment == "production":
             if not configured_database_url:
                 raise ValueError(
-                    "CAMPUSOS_DATABASE_URL is required when CAMPUSOS_ENVIRONMENT=production"
+                    "CAMPUSOS_DATABASE_URL or DATABASE_URL is required when "
+                    "CAMPUSOS_ENVIRONMENT=production"
                 )
             if not configured_origins:
                 raise ValueError(
@@ -62,7 +67,9 @@ class Settings:
                 raise ValueError(
                     "CAMPUSOS_COOKIE_SECURE=true is required when CAMPUSOS_ENVIRONMENT=production"
                 )
-        database_url = configured_database_url or "sqlite:///./campusos.db"
+        database_url = _normalize_database_url(
+            configured_database_url or "sqlite:///./campusos.db"
+        )
         origins = configured_origins or "http://127.0.0.1:8000,http://localhost:8000"
         ai_max_output_chars = _positive_int(
             "AI_MAX_OUTPUT_CHARS", MAX_AI_OUTPUT_CHARS
@@ -132,6 +139,19 @@ class Settings:
                 "LOGIN_ATTEMPT_WINDOW_SECONDS", 60
             ),
         )
+
+
+def _normalize_database_url(database_url: str) -> str:
+    try:
+        parsed_url = make_url(database_url)
+    except ArgumentError:
+        raise ValueError("Invalid database URL") from None
+
+    if parsed_url.drivername in {"postgres", "postgresql"}:
+        return parsed_url.set(drivername="postgresql+psycopg").render_as_string(
+            hide_password=False
+        )
+    return database_url
 
 
 def _positive_int(name: str, default: int) -> int:

@@ -90,26 +90,33 @@ def calculate_dashboard_stats(
         Application.created_at >= start_dt,
         Application.created_at < end_dt,
     )
-    age_days = func.julianday(func.current_timestamp()) - func.julianday(
-        Application.created_at
-    )
-    age_counts = db.execute(
-        select(
-            func.count(Application.id),
-            func.sum(case((age_days < 3, 1), else_=0)),
-            func.sum(case(((age_days >= 3) & (age_days < 8), 1), else_=0)),
-            func.sum(case((age_days >= 8, 1), else_=0)),
-        ).where(Application.id.in_(pending_base.with_only_columns(Application.id)))
-    ).one()
-    daily_rows = db.execute(
-        select(func.date(Application.created_at), func.count(Application.id))
-        .where(
+    pending_created_at_rows = db.scalars(
+        select(Application.created_at).where(
+            Application.id.in_(pending_base.with_only_columns(Application.id))
+        )
+    ).all()
+    age_bucket_counts = [0, 0, 0]
+    now_utc = datetime.now(UTC)
+    for created_at in pending_created_at_rows:
+        age_days = (now_utc - _as_utc(created_at)).total_seconds() / 86400
+        if age_days < 3:
+            age_bucket_counts[0] += 1
+        elif age_days < 8:
+            age_bucket_counts[1] += 1
+        else:
+            age_bucket_counts[2] += 1
+
+    daily_created_at_rows = db.scalars(
+        select(Application.created_at).where(
             Application.created_at >= start_dt,
             Application.created_at < end_dt,
         )
-        .group_by(func.date(Application.created_at))
-        .order_by(func.date(Application.created_at))
     ).all()
+    daily_counts: dict[str, int] = {}
+    for created_at in daily_created_at_rows:
+        utc_day = _as_utc(created_at).date().isoformat()
+        daily_counts[utc_day] = daily_counts.get(utc_day, 0) + 1
+    daily_rows = sorted(daily_counts.items())
     total = sum(status_counts.values())
     return {
         "from": start_date.isoformat(),
@@ -120,9 +127,9 @@ def calculate_dashboard_stats(
         "pending_applications": status_counts["submitted"]
         + status_counts["under_review"],
         "pending_age_buckets": {
-            "under_3_days": int(age_counts[1] or 0),
-            "3_to_7_days": int(age_counts[2] or 0),
-            "8_days_or_more": int(age_counts[3] or 0),
+            "under_3_days": age_bucket_counts[0],
+            "3_to_7_days": age_bucket_counts[1],
+            "8_days_or_more": age_bucket_counts[2],
         },
         "submissions_over_time": [
             {"date": day, "count": int(count)} for day, count in daily_rows
@@ -814,24 +821,22 @@ def calculate_application_workload_forecast(
     start_dt, end_dt = _utc_boundaries(start_date, today)
     filters = [
         Application.created_at >= start_dt,
-        Application.created_at < end_dt + timedelta(days=1),
+        Application.created_at < end_dt,
     ]
     if department_id is not None:
         filters.append(Application.department_id == department_id)
-    rows = db.execute(
-        select(func.date(Application.created_at), func.count(Application.id))
-        .where(*filters)
-        .group_by(func.date(Application.created_at))
+    created_at_rows = db.scalars(
+        select(Application.created_at).where(*filters)
     ).all()
-    counts_by_sql_day: dict[str, int] = {
-        str(day): int(count) for day, count in rows
-    }
+    counts_by_local_day: dict[str, int] = {}
+    for created_at in created_at_rows:
+        local_day = _as_utc(created_at).astimezone(KARACHI).date().isoformat()
+        counts_by_local_day[local_day] = counts_by_local_day.get(local_day, 0) + 1
     observations: list[dict[str, Any]] = []
     for offset in range(lookback_days):
         day = start_date + timedelta(days=offset)
-        utc_day = day
-        key = utc_day.isoformat()
-        count = counts_by_sql_day.get(key, 0)
+        key = day.isoformat()
+        count = counts_by_local_day.get(key, 0)
         observations.append({"date": day.isoformat(), "count": count})
     valid_observation_count = len(observations)
     populated_observation_count = sum(1 for item in observations if item["count"] > 0)

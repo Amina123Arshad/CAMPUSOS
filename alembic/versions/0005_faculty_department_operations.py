@@ -1,6 +1,6 @@
 """faculty and department operations
 
-Revision ID: 0005_faculty_department_operations
+Revision ID: 0005_faculty_dept_ops
 Revises: 0004_student_profiles
 """
 from __future__ import annotations
@@ -11,7 +11,7 @@ from alembic import op
 import sqlalchemy as sa
 
 
-revision: str = "0005_faculty_department_operations"
+revision: str = "0005_faculty_dept_ops"
 down_revision: Union[str, Sequence[str], None] = "0004_student_profiles"
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -19,7 +19,7 @@ depends_on: Union[str, Sequence[str], None] = None
 
 def upgrade() -> None:
     bind = op.get_bind()
-    if hasattr(bind, "exec_driver_sql"):
+    if bind.dialect.name == "sqlite" and hasattr(bind, "exec_driver_sql"):
         bind.exec_driver_sql("PRAGMA foreign_keys=OFF")
     try:
         inspector = sa.inspect(bind)
@@ -127,12 +127,12 @@ def upgrade() -> None:
                 ["display_name", "designation"],
                 unique=False,
             )
-    if hasattr(bind, "exec_driver_sql"):
+    if bind.dialect.name == "sqlite" and hasattr(bind, "exec_driver_sql"):
         bind.exec_driver_sql("PRAGMA foreign_keys=ON")
 
 
 def downgrade() -> None:
     raise RuntimeError(
-        "Refusing to downgrade 0005_faculty_department_operations: "
+        "Refusing to downgrade 0005_faculty_dept_ops: "
         "downgrading would remove department and staff-directory records."
     )

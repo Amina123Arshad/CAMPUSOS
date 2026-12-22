@@ -35,7 +35,7 @@ def upgrade() -> None:
         sa.Column("created_at", sa.DateTime(timezone=True), nullable=False),
         sa.Column("read_at", sa.DateTime(timezone=True), nullable=True),
         sa.CheckConstraint(
-            "(is_read = 0 AND read_at IS NULL) OR (is_read = 1 AND read_at IS NOT NULL)",
+            "(is_read IS FALSE AND read_at IS NULL) OR (is_read IS TRUE AND read_at IS NOT NULL)",
             name="ck_notifications_read_state",
         ),
         sa.ForeignKeyConstraint(

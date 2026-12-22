@@ -465,7 +465,7 @@ class ApplicationStatusHistory(Base):
 class Certificate(Base):
     __tablename__ = "certificates"
     __table_args__ = (
-        CheckConstraint("is_demo = 1", name="ck_certificates_demo_only"),
+        CheckConstraint("is_demo IS TRUE", name="ck_certificates_demo_only"),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -587,7 +587,7 @@ class Notification(Base):
     __tablename__ = "notifications"
     __table_args__ = (
         CheckConstraint(
-            "(is_read = 0 AND read_at IS NULL) OR (is_read = 1 AND read_at IS NOT NULL)",
+            "(is_read IS FALSE AND read_at IS NULL) OR (is_read IS TRUE AND read_at IS NOT NULL)",
             name="ck_notifications_read_state",
         ),
         UniqueConstraint(

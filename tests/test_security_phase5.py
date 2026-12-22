@@ -2,8 +2,7 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 
-from sqlalchemy import select
-from sqlalchemy import URL
+from sqlalchemy import URL, select
 from fastapi.testclient import TestClient
 
 from app.auth import (
@@ -14,7 +13,7 @@ from app.auth import (
 from app.config import Settings
 from app.database import make_engine
 from app.main import create_app
-from app.models import Department, SessionRecord, User
+from app.models import Base, Department, SessionRecord, User
 
 ORIGIN = "http://testserver"
 
@@ -37,6 +36,15 @@ def test_security_headers_and_production_hsts(tmp_path):
     engine = make_engine(
         URL.create("sqlite", database=str(tmp_path / "security-headers.sqlite"))
     )
+    Base.metadata.create_all(bind=engine)
+    with engine.begin() as connection:
+        connection.exec_driver_sql(
+            "CREATE TABLE alembic_version (version_num VARCHAR(32) PRIMARY KEY)"
+        )
+        connection.exec_driver_sql(
+            "INSERT INTO alembic_version (version_num) VALUES (?)",
+            ("0007_attendance_management",),
+        )
     settings = Settings(
         database_url="sqlite:///unused",
         environment="production",

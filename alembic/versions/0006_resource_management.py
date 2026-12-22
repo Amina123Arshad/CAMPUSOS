@@ -1,7 +1,7 @@
 """campus resource and facility management
 
 Revision ID: 0006_resource_management
-Revises: 0005_faculty_department_operations
+Revises: 0005_faculty_dept_ops
 """
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 
 
 revision: str = "0006_resource_management"
-down_revision: Union[str, Sequence[str], None] = "0005_faculty_department_operations"
+down_revision: Union[str, Sequence[str], None] = "0005_faculty_dept_ops"
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 

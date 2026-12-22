@@ -10,3 +10,4 @@ httpx==0.28.1
 scikit-learn==1.9.0
 google-genai==3.10.0
 tzdata==2026.6
+psycopg[binary]>=3.2,<4

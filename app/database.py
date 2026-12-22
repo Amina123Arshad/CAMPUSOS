@@ -119,11 +119,17 @@ def initialize_database(
     engine: Engine,
     session_factory: sessionmaker[Session],
     *,
+    environment: str,
     allow_demo_departments: bool = True,
 ) -> None:
-    """Initialize schema for unstamped/test databases and ensure demo departments exist."""
+    """Create an unstamped non-production schema and ensure seed data exists."""
     # When Alembic manages the database, skip create_all() so migrations remain authoritative.
     if not inspect(engine).has_table("alembic_version"):
+        if environment.strip().lower() == "production":
+            raise RuntimeError(
+                "Production database is missing Alembic version tracking. "
+                "Run `python -m alembic upgrade head` before starting CAMPUSOS."
+            )
         Base.metadata.create_all(bind=engine)
     seed_default_departments(
         session_factory,

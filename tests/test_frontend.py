@@ -314,6 +314,7 @@ def test_profile_page_is_student_only_and_uses_real_profile_fields():
 def test_production_environment_requires_explicit_safe_settings(monkeypatch):
     monkeypatch.setenv("CAMPUSOS_ENVIRONMENT", "production")
     monkeypatch.delenv("CAMPUSOS_DATABASE_URL", raising=False)
+    monkeypatch.delenv("DATABASE_URL", raising=False)
     monkeypatch.delenv("CAMPUSOS_ALLOWED_ORIGINS", raising=False)
     monkeypatch.delenv("CAMPUSOS_COOKIE_SECURE", raising=False)
 
@@ -334,6 +335,7 @@ def test_demo_department_seeding_can_be_disabled(tmp_path):
         initialize_database(
             engine,
             session_factory,
+            environment="test",
             allow_demo_departments=False,
         )
         with session_factory() as db:

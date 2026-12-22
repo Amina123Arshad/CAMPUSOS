@@ -66,7 +66,11 @@ def main() -> int:
     engine = make_engine(settings.database_url)
     session_factory = make_session_factory(engine)
     try:
-        initialize_database(engine, session_factory)
+        initialize_database(
+            engine,
+            session_factory,
+            environment=settings.environment,
+        )
         if args.command == "init-db":
             print("Database initialized safely; existing tables and records were preserved.")
             return 0

@@ -20,7 +20,7 @@ depends_on: Union[str, Sequence[str], None] = None
 
 def upgrade() -> None:
     bind = op.get_bind()
-    if hasattr(bind, "exec_driver_sql"):
+    if bind.dialect.name == "sqlite" and hasattr(bind, "exec_driver_sql"):
         bind.exec_driver_sql("PRAGMA foreign_keys=OFF")
     try:
         inspector = sa.inspect(bind)
@@ -336,7 +336,7 @@ def upgrade() -> None:
                 "ck_history_to_status",
                 "to_status IN ('submitted', 'under_review', 'information_requested', 'approved', 'rejected')",
             )
-    if hasattr(bind, "exec_driver_sql"):
+    if bind.dialect.name == "sqlite" and hasattr(bind, "exec_driver_sql"):
         bind.exec_driver_sql("PRAGMA foreign_keys=ON")
 
 

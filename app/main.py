@@ -50,6 +50,7 @@ def create_app(
             initialize_database(
                 engine,
                 session_factory,
+                environment=settings.environment,
                 allow_demo_departments=settings.environment != "production",
             )
             ingest_knowledge_base(session_factory)

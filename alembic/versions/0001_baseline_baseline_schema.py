@@ -162,7 +162,7 @@ def upgrade() -> None:
     sa.Column('issued_by_user_id', sa.Integer(), nullable=False),
     sa.Column('issued_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('is_demo', sa.Boolean(), nullable=False),
-    sa.CheckConstraint('is_demo = 1', name='ck_certificates_demo_only'),
+    sa.CheckConstraint('is_demo IS TRUE', name='ck_certificates_demo_only'),
     sa.ForeignKeyConstraint(['application_id'], ['applications.id'], ondelete='RESTRICT'),
     sa.ForeignKeyConstraint(['issued_by_user_id'], ['users.id'], ondelete='RESTRICT'),
     sa.PrimaryKeyConstraint('id'),
